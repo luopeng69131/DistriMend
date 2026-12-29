@@ -1,0 +1,30 @@
+{
+  "name": "Two services, one shared queue",
+  "horizon_s": 64,
+  "stable_window_s": 12,
+  "stable_quality": 1.0,
+  "nodes": {"sat-front": 1, "sat-queue": 1, "sat-compute": 2},
+  "components": {
+    "prepare": {"node": "sat-front", "work_s": 1},
+    "queue": {"node": "sat-queue", "work_s": 1},
+    "image-stage": {"node": "sat-compute", "work_s": 1},
+    "signal-stage": {"node": "sat-compute", "work_s": 1}
+  },
+  "services": {
+    "imagery": {
+      "stages": ["prepare", "queue", "image-stage"],
+      "interval_s": 4, "deadline_s": 12, "start_s": 0, "stop_s": 58, "weight": 2
+    },
+    "telemetry": {
+      "stages": ["prepare", "queue", "signal-stage"],
+      "interval_s": 4, "deadline_s": 12, "start_s": 2, "stop_s": 58, "weight": 1
+    }
+  },
+  "inter_satellite": {"bytes_per_s": 128, "payload_bytes": 128, "delay_s": 0},
+  "maintenance": {
+    "poll_interval_s": 4, "analysis_s": 1, "observation_bytes": 48,
+    "repair_duration_s": 6, "command_bytes": 96
+  },
+  "contacts_csv": "contacts.csv",
+  "faults": [{"component": "queue", "at_s": 4}]
+}
